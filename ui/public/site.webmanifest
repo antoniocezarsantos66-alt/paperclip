@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Paperclip",
-  "short_name": "Paperclip",
-  "description": "AI-powered project management and agent coordination platform",
+  "name": "Althius",
+  "short_name": "Althius",
+  "description": "Plataforma de gestão de projetos e coordenação de agentes com IA",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
