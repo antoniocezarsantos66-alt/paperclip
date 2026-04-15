@@ -92,14 +92,14 @@ export function CompanySettings() {
     onSuccess: (_company, enabled) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
       pushToast({
-        title: enabled ? "Feedback sharing enabled" : "Feedback sharing disabled",
+        title: enabled ? "Compartilhamento de feedback ativado" : "Compartilhamento de feedback desativado",
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "Failed to update feedback sharing",
-        body: err instanceof Error ? err.message : "Unknown error",
+        title: "Não foi possível atualizar o compartilhamento de feedback",
+        body: err instanceof Error ? err.message : "Erro desconhecido",
         tone: "error",
       });
     },
@@ -153,7 +153,7 @@ export function CompanySettings() {
     },
     onError: (err) => {
       setInviteError(
-        err instanceof Error ? err.message : "Failed to create invite"
+        err instanceof Error ? err.message : "Não foi possível criar o convite"
       );
     }
   });
@@ -224,15 +224,15 @@ export function CompanySettings() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "Settings" }
+      { label: selectedCompany?.name ?? "Empresa", href: "/dashboard" },
+      { label: "Configurações" }
     ]);
   }, [setBreadcrumbs, selectedCompany?.name]);
 
   if (!selectedCompany) {
     return (
       <div className="text-sm text-muted-foreground">
-        No company selected. Select a company from the switcher above.
+        Nenhuma empresa selecionada. Selecione uma empresa no alternador acima.
       </div>
     );
   }
@@ -249,16 +249,16 @@ export function CompanySettings() {
     <div className="max-w-2xl space-y-6">
       <div className="flex items-center gap-2">
         <Settings className="h-5 w-5 text-muted-foreground" />
-        <h1 className="text-lg font-semibold">Company Settings</h1>
+        <h1 className="text-lg font-semibold">Configurações da empresa</h1>
       </div>
 
       {/* General */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          General
+          Geral
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
-          <Field label="Company name" hint="The display name for your company.">
+          <Field label="Nome da empresa" hint="O nome exibido da sua empresa.">
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
@@ -267,14 +267,14 @@ export function CompanySettings() {
             />
           </Field>
           <Field
-            label="Description"
-            hint="Optional description shown in the company profile."
+            label="Descrição"
+            hint="Descrição opcional exibida no perfil da empresa."
           >
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
               value={description}
-              placeholder="Optional company description"
+              placeholder="Descrição opcional da empresa"
               onChange={(e) => setDescription(e.target.value)}
             />
           </Field>
@@ -284,7 +284,7 @@ export function CompanySettings() {
       {/* Appearance */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Appearance
+          Aparência
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
           <div className="flex items-start gap-4">
@@ -299,7 +299,7 @@ export function CompanySettings() {
             <div className="flex-1 space-y-3">
               <Field
                 label="Logo"
-                hint="Upload a PNG, JPEG, WEBP, GIF, or SVG logo image."
+                hint="Envie uma imagem de logo em PNG, JPEG, WEBP, GIF ou SVG."
               >
                 <div className="space-y-2">
                   <input
@@ -316,7 +316,7 @@ export function CompanySettings() {
                         onClick={handleClearLogo}
                         disabled={clearLogoMutation.isPending}
                       >
-                        {clearLogoMutation.isPending ? "Removing..." : "Remove logo"}
+                        {clearLogoMutation.isPending ? "Removendo..." : "Remover logo"}
                       </Button>
                     </div>
                   )}
@@ -325,7 +325,7 @@ export function CompanySettings() {
                       {logoUploadError ??
                         (logoUploadMutation.error instanceof Error
                           ? logoUploadMutation.error.message
-                          : "Logo upload failed")}
+                          : "Falha no envio do logo")}
                     </span>
                   )}
                   {clearLogoMutation.isError && (
@@ -334,13 +334,13 @@ export function CompanySettings() {
                     </span>
                   )}
                   {logoUploadMutation.isPending && (
-                    <span className="text-xs text-muted-foreground">Uploading logo...</span>
+                    <span className="text-xs text-muted-foreground">Enviando logo...</span>
                   )}
                 </div>
               </Field>
               <Field
-                label="Brand color"
-                hint="Sets the hue for the company icon. Leave empty for auto-generated color."
+                label="Cor da marca"
+                hint="Define a tonalidade do ícone da empresa. Deixe vazio para usar uma cor gerada automaticamente."
               >
                 <div className="flex items-center gap-2">
                   <input
@@ -358,7 +358,7 @@ export function CompanySettings() {
                         setBrandColor(v);
                       }
                     }}
-                    placeholder="Auto"
+                    placeholder="Automática"
                     className="w-28 rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm font-mono outline-none"
                   />
                   {brandColor && (
@@ -368,7 +368,7 @@ export function CompanySettings() {
                       onClick={() => setBrandColor("")}
                       className="text-xs text-muted-foreground"
                     >
-                      Clear
+                      Limpar
                     </Button>
                   )}
                 </div>
@@ -386,16 +386,16 @@ export function CompanySettings() {
             onClick={handleSaveGeneral}
             disabled={generalMutation.isPending || !companyName.trim()}
           >
-            {generalMutation.isPending ? "Saving..." : "Save changes"}
+            {generalMutation.isPending ? "Salvando..." : "Salvar alterações"}
           </Button>
           {generalMutation.isSuccess && (
-            <span className="text-xs text-muted-foreground">Saved</span>
+            <span className="text-xs text-muted-foreground">Salvo</span>
           )}
           {generalMutation.isError && (
             <span className="text-xs text-destructive">
               {generalMutation.error instanceof Error
                   ? generalMutation.error.message
-                  : "Failed to save"}
+                  : "Não foi possível salvar"}
             </span>
           )}
         </div>
@@ -404,12 +404,12 @@ export function CompanySettings() {
       {/* Hiring */}
       <div className="space-y-4" data-testid="company-settings-team-section">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Hiring
+          Contratações
         </div>
         <div className="rounded-md border border-border px-4 py-3">
           <ToggleField
-            label="Require board approval for new hires"
-            hint="New agent hires stay pending until approved by board."
+            label="Exigir aprovação do painel para novas contratações"
+            hint="Novas contratações de agentes permanecem pendentes até serem aprovadas pelo painel."
             checked={!!selectedCompany.requireBoardApprovalForNewAgents}
             onChange={(v) => settingsMutation.mutate(v)}
             toggleTestId="company-settings-team-approval-toggle"
@@ -419,31 +419,31 @@ export function CompanySettings() {
 
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Feedback Sharing
+          Compartilhamento de feedback
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
           <ToggleField
-            label="Allow sharing voted AI outputs with Paperclip Labs"
-            hint="Only AI-generated outputs you explicitly vote on are eligible for feedback sharing."
+            label="Permitir compartilhar saídas de IA avaliadas com a Althius"
+            hint="Apenas saídas geradas por IA nas quais você votar explicitamente podem ser compartilhadas."
             checked={!!selectedCompany.feedbackDataSharingEnabled}
             onChange={(enabled) => feedbackSharingMutation.mutate(enabled)}
           />
           <p className="text-sm text-muted-foreground">
-            Votes are always saved locally. This setting controls whether voted AI outputs may also be marked for sharing with Paperclip Labs.
+            Os votos sempre são salvos localmente. Esta configuração controla se saídas de IA avaliadas também podem ser marcadas para compartilhamento com a Althius.
           </p>
           <div className="space-y-1 text-xs text-muted-foreground">
             <div>
-              Terms version: {selectedCompany.feedbackDataSharingTermsVersion ?? DEFAULT_FEEDBACK_DATA_SHARING_TERMS_VERSION}
+              Versão dos termos: {selectedCompany.feedbackDataSharingTermsVersion ?? DEFAULT_FEEDBACK_DATA_SHARING_TERMS_VERSION}
             </div>
             {selectedCompany.feedbackDataSharingConsentAt ? (
               <div>
-                Enabled {new Date(selectedCompany.feedbackDataSharingConsentAt).toLocaleString()}
+                Ativado em {new Date(selectedCompany.feedbackDataSharingConsentAt).toLocaleString()}
                 {selectedCompany.feedbackDataSharingConsentByUserId
                   ? ` by ${selectedCompany.feedbackDataSharingConsentByUserId}`
                   : ""}
               </div>
             ) : (
-              <div>Sharing is currently disabled.</div>
+              <div>O compartilhamento está desativado no momento.</div>
             )}
             {FEEDBACK_TERMS_URL ? (
               <a
@@ -452,7 +452,7 @@ export function CompanySettings() {
                 rel="noreferrer"
                 className="inline-flex text-foreground underline underline-offset-4"
               >
-                Read our terms of service
+                Leia nossos termos de serviço
               </a>
             ) : null}
           </div>
@@ -462,14 +462,14 @@ export function CompanySettings() {
       {/* Invites */}
       <div className="space-y-4" data-testid="company-settings-invites-section">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Invites
+          Convites
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-muted-foreground">
-              Generate an OpenClaw agent invite snippet.
+              Gerar um snippet de convite de agente OpenClaw.
             </span>
-            <HintIcon text="Creates a short-lived OpenClaw agent invite and renders a copy-ready prompt." />
+            <HintIcon text="Cria um convite temporário de agente OpenClaw e gera um prompt pronto para copiar." />
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -479,8 +479,8 @@ export function CompanySettings() {
               disabled={inviteMutation.isPending}
             >
               {inviteMutation.isPending
-                ? "Generating..."
-                : "Generate OpenClaw Invite Prompt"}
+                ? "Gerando..."
+                : "Gerar prompt de convite OpenClaw"}
             </Button>
           </div>
           {inviteError && (
@@ -493,7 +493,7 @@ export function CompanySettings() {
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs text-muted-foreground">
-                  OpenClaw Invite Prompt
+                  Prompt de convite OpenClaw
                 </div>
                 {snippetCopied && (
                   <span
@@ -501,7 +501,7 @@ export function CompanySettings() {
                     className="flex items-center gap-1 text-xs text-green-600 animate-pulse"
                   >
                     <Check className="h-3 w-3" />
-                    Copied
+                    Copiado
                   </span>
                 )}
               </div>
@@ -528,7 +528,7 @@ export function CompanySettings() {
                       }
                     }}
                   >
-                    {snippetCopied ? "Copied snippet" : "Copy snippet"}
+                    {snippetCopied ? "Snippet copiado" : "Copiar snippet"}
                   </Button>
                 </div>
               </div>
@@ -540,24 +540,24 @@ export function CompanySettings() {
       {/* Import / Export */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Company Packages
+          Pacotes da empresa
         </div>
         <div className="rounded-md border border-border px-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Import and export have moved to dedicated pages accessible from the{" "}
-            <a href="/org" className="underline hover:text-foreground">Org Chart</a> header.
+            A importação e a exportação foram movidas para páginas dedicadas, acessíveis pelo cabeçalho de{" "}
+            <a href="/org" className="underline hover:text-foreground">Organograma</a>.
           </p>
           <div className="mt-3 flex items-center gap-2">
             <Button size="sm" variant="outline" asChild>
               <Link to="/company/export">
                 <Download className="mr-1.5 h-3.5 w-3.5" />
-                Export
+                Exportar
               </Link>
             </Button>
             <Button size="sm" variant="outline" asChild>
               <Link to="/company/import">
                 <Upload className="mr-1.5 h-3.5 w-3.5" />
-                Import
+                Importar
               </Link>
             </Button>
           </div>
@@ -567,12 +567,12 @@ export function CompanySettings() {
       {/* Danger Zone */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-destructive uppercase tracking-wide">
-          Danger Zone
+          Zona de risco
         </div>
         <div className="space-y-3 rounded-md border border-destructive/40 bg-destructive/5 px-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Archive this company to hide it from the sidebar. This persists in
-            the database.
+            Arquive esta empresa para ocultá-la da barra lateral. Isso será persistido
+            no banco de dados.
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -585,7 +585,7 @@ export function CompanySettings() {
               onClick={() => {
                 if (!selectedCompanyId) return;
                 const confirmed = window.confirm(
-                  `Archive company "${selectedCompany.name}"? It will be hidden from the sidebar.`
+                  `Arquivar a empresa "${selectedCompany.name}"? Ela será ocultada da barra lateral.`
                 );
                 if (!confirmed) return;
                 const nextCompanyId =
@@ -601,16 +601,16 @@ export function CompanySettings() {
               }}
             >
               {archiveMutation.isPending
-                ? "Archiving..."
+                ? "Arquivando..."
                 : selectedCompany.status === "archived"
-                ? "Already archived"
-                : "Archive company"}
+                ? "Já arquivada"
+                : "Arquivar empresa"}
             </Button>
             {archiveMutation.isError && (
               <span className="text-xs text-destructive">
                 {archiveMutation.error instanceof Error
                   ? archiveMutation.error.message
-                  : "Failed to archive company"}
+                  : "Não foi possível arquivar a empresa"}
               </span>
             )}
           </div>
@@ -627,58 +627,56 @@ function buildAgentSnippet(input: AgentSnippetInput) {
   const candidateList =
     candidateUrls.length > 0
       ? candidateUrls.map((u) => `- ${u}`).join("\n")
-      : "- (No candidate URLs available yet.)";
+      : "- (Nenhuma URL candidata disponível ainda.)";
 
   const connectivityBlock =
     candidateUrls.length === 0
-      ? `No candidate URLs are available. Ask your user to configure a reachable hostname in Paperclip, then retry.
-Suggested steps:
-- choose a hostname that resolves to the Paperclip host from your runtime
-- run: pnpm paperclipai allowed-hostname <host>
-- restart Paperclip
-- verify with: curl -fsS http://<host>:3100/api/health
-- regenerate this invite snippet`
-      : `If none are reachable, ask your user to add a reachable hostname in Paperclip, restart, and retry.
-Suggested command:
+      ? `Nenhuma URL candidata está disponível. Peça ao usuário para configurar um hostname acessível no Althius e tente novamente.
+Passos sugeridos:
+- escolha um hostname que resolva para o host do Althius a partir do seu runtime
+- execute: pnpm paperclipai allowed-hostname <host>
+- reinicie o Althius
+- verifique com: curl -fsS http://<host>:3100/api/health
+- gere este snippet de convite novamente`
+      : `Se nenhuma estiver acessível, peça ao usuário para adicionar um hostname acessível no Althius, reiniciar e tentar novamente.
+Comando sugerido:
 - pnpm paperclipai allowed-hostname <host>
-Then verify with: curl -fsS <base-url>/api/health`;
+Depois verifique com: curl -fsS <base-url>/api/health`;
 
   const resolutionLine = resolutionTestUrl
-    ? `\nYou MUST test Paperclip-to-gateway reachability, call: ${resolutionTestUrl}?url=<urlencoded-gateway-url> (using the hostname that worked above). Do not assume your 172.x is necessarily reachable from Paperclip. Test it. `
+    ? `\nVocê DEVE testar a conectividade do Althius até o gateway; chame: ${resolutionTestUrl}?url=<urlencoded-gateway-url> (usando o hostname que funcionou acima). Não presuma que seu 172.x seja necessariamente acessível a partir do Althius. Teste. `
     : "";
 
-  return `You're invited to join a Paperclip organization.
+  return `Você foi convidado a entrar em uma organização do Althius.
 
-The URLs you should try are:
+As URLs que você deve tentar são:
 ${candidateList}
 
-Connectivity guidance:
-If you are running on a different machine than Paperclip, Paperclip must be reachable at one of the hostnames used above.
-Verify the hostname works from your runtime with: GET <base-url>/api/health
+Orientações de conectividade:
+Se você estiver executando em uma máquina diferente do Althius, o Althius precisa estar acessível em um dos hostnames usados acima.
+Verifique se o hostname funciona a partir do seu runtime com: GET <base-url>/api/health
 
 ${connectivityBlock}
 
-For your "agentName", just use your own agent name (OpenClaw or whatever your name is) and send it directly.
-You also need to send a gateway URL that Paperclip can access. Check your config and include that URL.${resolutionLine}
+Para seu "agentName", use apenas o nome do seu próprio agente (OpenClaw ou qualquer que seja o seu nome) e envie-o diretamente.
+Você também precisa enviar uma URL de gateway que o Althius consiga acessar. Verifique sua configuração e inclua essa URL.${resolutionLine}
 
 ---
 
-This onboarding flow is for OpenClaw Gateway.
-When you submit the join request, use:
+Este fluxo de onboarding é para o OpenClaw Gateway.
+Ao enviar a solicitação de entrada, use:
 - \`adapterType: "openclaw_gateway"\`
-- \`agentDefaultsPayload.url\` as your \`ws://\` or \`wss://\` gateway URL
-- \`agentDefaultsPayload.headers["x-openclaw-token"]\` with your gateway token
-- (legacy accepted) \`agentDefaultsPayload.headers["x-openclaw-auth"]\`
-- Keep device auth enabled (recommended). If \`devicePrivateKeyPem\` is omitted, Paperclip will generate and persist one during join so pairing approvals remain stable.
-- Only use \`disableDeviceAuth=true\` for special environments where pairing cannot be completed.
+- \`agentDefaultsPayload.url\` como sua URL de gateway em \`ws://\` ou \`wss://\`
+- \`agentDefaultsPayload.headers["x-openclaw-token"]\` com seu token do gateway
+- (legado aceito) \`agentDefaultsPayload.headers["x-openclaw-auth"]\`
+- Mantenha a autenticação do dispositivo ativada (recomendado). Se \`devicePrivateKeyPem\` for omitido, o Althius gerará e persistirá uma chave durante a entrada para manter estáveis as aprovações de pareamento.
+- Use \`disableDeviceAuth=true\` apenas em ambientes especiais onde o pareamento não possa ser concluído.
 
-Do NOT use \`/v1/responses\` or \`/hooks/*\` in this join flow.
+NÃO use \`/v1/responses\` nem \`/hooks/*\` neste fluxo de entrada.
 
-Before you do anything, please respond to your user that you understand the instructions and you're going to work on them. Then do the step above in another session called "paperclip-onboarding" and then tell your user when you're done. Update your user in intermediate steps along the way so they know what's going on.
+Antes de fazer qualquer coisa, responda ao usuário que você entendeu as instruções e que vai trabalhar nelas. Em seguida, execute a etapa acima em outra sessão chamada "paperclip-onboarding" e depois avise ao usuário quando terminar. Atualize o usuário com passos intermediários para que ele saiba o que está acontecendo.
 
-Then after you've connected to Paperclip (exchanged keys etc.) you MUST review and follow the onboarding instructions in onboarding.txt they give you.
-
-`;
+Depois que você se conectar ao Althius (troca de chaves etc.), DEVE revisar e seguir as instruções de onboarding em onboarding.txt que forem fornecidas.`;
 }
 
 function buildCandidateOnboardingUrls(input: AgentSnippetInput): string[] {
